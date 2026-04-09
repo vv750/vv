@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamaha 樂器誌 - 探索音樂的無限可能</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 動畫庫 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --yamaha-blue: #0033A0;
+            --yamaha-gold: #D4AF37;
+            --yamaha-black: #000000;
+            --yamaha-white: #FFFFFF;
+            --yamaha-gray: #F5F5F5;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .yamaha-blue {
+            color: var(--yamaha-blue);
+        }
+        
+        .yamaha-gold {
+            color: var(--yamaha-gold);
+        }
+        
+        .bg-yamaha-blue {
+            background-color: var(--yamaha-blue);
+        }
+        
+        .bg-yamaha-gold {
+            background-color: var(--yamaha-gold);
+        }
+        
+        .bg-yamaha-gray {
+            background-color: var(--yamaha-gray);
+        }
+        
+        .border-yamaha-blue {
+            border-color: var(--yamaha-blue);
+        }
+        
+        .border-yamaha-gold {
+            border-color: var(--yamaha-gold);
+        }
+        
+        .btn-yamaha-blue {
+            background-color: var(--yamaha-blue);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-yamaha-blue:hover {
+            background-color: #002984;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 51, 160, 0.3);
+        }
+        
+        .btn-yamaha-gold {
+            background-color: var(--yamaha-gold);
+            color: var(--yamaha-black);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-yamaha-gold:hover {
+            background-color: #C5A12F;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--yamaha-gold);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+            position: relative;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background-color: var(--yamaha-blue);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 0;
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            background-color: var(--yamaha-gold);
+        }
+        
+        .resource-card {
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ai-recommendation {
+            background: linear-gradient(135deg, var(--yamaha-blue) 0%, #001f70 100%);
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #piano-model-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 70vh;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: flex;
+            }
+        }
+        
+        /* 深色模式 */
+        @media (prefers-color-scheme: dark) {
+            body.dark-mode {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+            
+            body.dark-mode .bg-white {
+                background-color: #1e1e1e;
+            }
+            
+            body.dark-mode .text-gray-800 {
+                color: #e0e0e0;
+            }
+            
+            body.dark-mode .border {
+                border-color: #333;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- 導航欄 -->
+    <nav class="fixed top-0 left-0 w-full bg-white bg-opacity-95 shadow-md z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center">
+                    <span class="text-3xl font-bold yamaha-blue">YAMAHA</span>
+                    <span class="ml-2 text-xl yamaha-gold hidden md:inline-block">樂器誌</span>
+                </a>
+                
+                <!-- 桌面導航 -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link active text-gray-800 hover:text-yamaha-blue font-medium">首頁</a>
+                    <a href="#products" class="nav-link text-gray-800 hover:text-yamaha-blue font-medium">樂器產品</a>
+                    <a href="#history" class="nav-link text-gray-800 hover:text-yamaha-blue font-medium">品牌故事</a>
+                    <a href="#resources" class="nav-link text-gray-800 hover:text-yamaha-blue font-medium">學習資源</a>
+                    <a href="#ai-recommendation" class="nav-link text-gray-800 hover:text-yamaha-blue font-medium">AI推薦</a>
+                </div>
+                
+                <!-- 行動裝置導航按鈕 -->
+                <button class="md:hidden text-gray-800 focus:outline-none" id="mobile-menu-button">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- 行動裝置導航菜單 -->
+            <div class="mobile-menu flex-col space-y-4 py-4 mt-2" id="mobile-menu">
+                <a href="#home" class="text-gray-800 hover:text-yamaha-blue font-medium block">首頁</a>
+                <a href="#products" class="text-gray-800 hover:text-yamaha-blue font-medium block">樂器產品</a>
+                <a href="#history" class="text-gray-800 hover:text-yamaha-blue font-medium block">品牌故事</a>
+                <a href="#resources" class="text-gray-800 hover:text-yamaha-blue font-medium block">學習資源</a>
+                <a href="#ai-recommendation" class="text-gray-800 hover:text-yamaha-blue font-medium block">AI推薦</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏英雄區 -->
+    <section id="home" class="hero-section flex items-center justify-center">
+        <!-- 輪播圖 -->
+        <div class="hero-slide active">
+            <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/652c45aa90a8456f8885109b7e9574aa~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=2Shua72pglqucK7ix1DAjR8wwoo%3D" alt="Yamaha 白色鋼琴" class="w-full h-full object-cover">
+        </div>
+        <div class="hero-slide">
+            <img src="https://p11-doubao-search-sign.byteimg.com/labis/2962eb6b22ec458af9a01ce4c029655f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=peVpgMwu8Vxfa6vcnRV%2B1fRFxwg%3D" alt="Yamaha 黑色鋼琴" class="w-full h-full object-cover">
+        </div>
+        <div class="hero-slide">
+            <img src="https://p3-doubao-search-sign.byteimg.com/labis/beca9e9570a3c726615fb63d5adbd037~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=dZ60ulxEp6%2FeJQmFT4cIP%2Fj2k6E%3D" alt="Yamaha 薩克斯風" class="w-full h-full object-cover">
+        </div>
+        
+        <!-- 英雄區內容 -->
+        <div class="hero-content text-center text-white px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">探索音樂的無限可能</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Yamaha 樂器誌 - 百年工藝，為您帶來最優質的音樂體驗</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#products" class="btn-yamaha-blue px-8 py-3 rounded-md font-medium text-lg">探索產品</a>
+                <a href="#ai-recommendation" class="btn-yamaha-gold px-8 py-3 rounded-md font-medium text-lg">AI樂器推薦</a>
+            </div>
+        </div>
+        
+        <!-- 向下滾動指示器 -->
+        <div class="scroll-down text-white">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- 樂器產品展示 -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold mb-4">Yamaha 經典樂器系列</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">從鋼琴到電子鍵盤，從吉他到管樂器，Yamaha 為每一位音樂愛好者提供最優質的樂器</p>
+            </div>
+            
+            <!-- 產品分類標籤 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
+                <button class="product-filter-btn active px-6 py-2 rounded-full border-2 border-yamaha-blue text-yamaha-blue font-medium hover:bg-yamaha-blue hover:text-white transition-all" data-filter="all">全部</button>
+                <button class="product-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="piano">鋼琴</button>
+                <button class="product-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="keyboard">電子鍵盤</button>
+                <button class="product-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="guitar">吉他</button>
+                <button class="product-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="wind">管樂器</button>
+            </div>
+            
+            <!-- 產品展示卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 鋼琴產品 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="piano">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/2962eb6b22ec458af9a01ce4c029655f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=peVpgMwu8Vxfa6vcnRV%2B1fRFxwg%3D" alt="Yamaha U系列立式鋼琴" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-yamaha-gold text-black px-3 py-1 rounded-full text-sm font-medium">暢銷款</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">U系列立式鋼琴</h3>
+                        <p class="text-gray-600 mb-4">經典立式鋼琴，完美結合傳統工藝與現代技術，音色飽滿渾厚，觸感精準。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold yamaha-blue">¥52,500 起</span>
+                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="piano">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/652c45aa90a8456f8885109b7e9574aa~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=2Shua72pglqucK7ix1DAjR8wwoo%3D" alt="Yamaha C系列三角鋼琴" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">C系列三角鋼琴</h3>
+                        <p class="text-gray-600 mb-4">專業演奏級三角鋼琴，卓越的音色和動態範圍，為演奏家提供無與倫比的表現力。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold yamaha-blue">¥198,000 起</span>
+                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 電子鍵盤產品 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="keyboard">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/pgc-image/4135fd31d98d4c40b99638fdae2d0c1f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=p%2Ffu3KerzzhnqJC5QtrAFm0Oc9Q%3D" alt="Yamaha PSR系列電子琴" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-yamaha-gold text-black px-3 py-1 rounded-full text-sm font-medium">暢銷款</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">PSR系列電子琴</h3>
+                        <p class="text-gray-600 mb-4">多功能電子琴，內置數百種音色和節奏，適合初學者到高級玩家的各種需求。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold yamaha-blue">¥2,800 起</span>
+                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="keyboard">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_5cd5352ef2b1ef8ff253c77c20632df9_sx_63265_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=87l4m4XVxfola36q1MldMIJHp8g%3D" alt="Yamaha P系列數碼鋼琴" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">P系列數碼鋼琴</h3>
+                        <p class="text-gray-600 mb-4">88鍵重錘數碼鋼琴，再現真實鋼琴的觸感和音色，適合居家練習和演出。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold yamaha-blue">¥4,500 起</span>
+                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 吉他產品 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="guitar">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/5c522b492e71bb92331a9072b6fd6a22~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=ULSC4dpoVDRFV0MiD0t6IVZV8k8%3D" alt="Yamaha FG系列民謠吉他" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-yamaha-gold text-black px-3 py-1 rounded-full text-sm font-medium">暢銷款</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">FG系列民謠吉他</h3>
+                        <p class="text-gray-600 mb-4">經典民謠吉他，採用高品質雲杉面板，音色清晰明亮，適合各種音樂風格。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold yamaha-blue">¥3,330 起</span>
+                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 管樂器產品 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="wind">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/beca9e9570a3c726615fb63d5adbd037~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=dZ60ulxEp6%2FeJQmFT4cIP%2Fj2k6E%3D" alt="Yamaha YAS-26薩克斯風" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">YAS-26中音薩克斯風</h3>
+                        <p class="text-gray-600 mb-4">初學者專用薩克斯風，採用黃銅製造，音色溫暖動人，易於演奏和學習。</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold yamaha-blue">¥8,600 起</span>
+                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 查看更多按鈕 -->
+            <div class="text-center mt-12 fade-in">
+                <button class="btn-yamaha-blue px-8 py-3 rounded-md font-medium text-lg">查看更多產品</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事與歷史 -->
+    <section id="history" class="py-20 bg-yamaha-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold mb-4">Yamaha 百年品牌故事</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">從1887年創立至今，Yamaha 始終堅持追求音樂的卓越與完美</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- 左側：品牌歷史時間軸 -->
+                <div class="fade-in">
+                    <div class="space-y-12">
+                        <div class="timeline-item pb-8">
+                            <h3 class="text-2xl font-bold mb-2">1887年 - 創業之初</h3>
+                            <p class="text-gray-700">山葉寅楠在日本濱松修理並製造出第一台國產風琴，開啟了Yamaha的音樂之旅。</p>
+                        </div>
+                        
+                        <div class="timeline-item pb-8">
+                            <h3 class="text-2xl font-bold mb-2">1897年 - 公司成立</h3>
+                            <p class="text-gray-700">山葉寅楠正式成立「日本樂器製造株式會社」，開始大規模生產鋼琴和其他樂器。</p>
+                        </div>
+                        
+                        <div class="timeline-item pb-8">
+                            <h3 class="text-2xl font-bold mb-2">1904年 - 國際認可</h3>
+                            <p class="text-gray-700">Yamaha鋼琴在美國聖路易斯博覽會上獲得榮譽大獎，成為日本國產樂器首次在國際上獲獎的產品。</p>
+                        </div>
+                        
+                        <div class="timeline-item pb-8">
+                            <h3 class="text-2xl font-bold mb-2">1950年代 - 全球擴張</h3>
+                            <p class="text-gray-700">Yamaha開始積極拓展海外市場，在墨西哥、美國和歐洲設立子公司，成為真正的國際品牌。</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <h3 class="text-2xl font-bold mb-2">1987年 - 品牌更名</h3>
+                            <p class="text-gray-700">為慶祝創業100周年，公司正式更名為「Yamaha株式會社」，標誌著品牌進入新的發展階段。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右側：品牌理念與3D鋼琴展示 -->
+                <div class="fade-in">
+                    <div class="bg-white p-8 rounded-lg shadow-lg mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Yamaha 品牌理念</h3>
+                        <p class="text-gray-700 mb-6">「通過音樂與聲音，為人們帶來感動與豐富的文化生活」是Yamaha一貫堅持的品牌理念。我們不僅製造樂器，更締造音樂體驗，讓每一位音樂愛好者都能享受音樂帶來的快樂。</p>
+                        
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-16 h-16 rounded-full bg-yamaha-blue flex items-center justify-center text-white">
+                                <i class="fas fa-cogs text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">卓越工藝</h4>
+                                <p class="text-gray-600">百年積澱的精湛技藝與現代科技的完美結合</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-16 h-16 rounded-full bg-yamaha-blue flex items-center justify-center text-white">
+                                <i class="fas fa-music text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">音樂熱情</h4>
+                                <p class="text-gray-600">對音樂的無限熱愛與追求，驅動我們不斷創新</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 rounded-full bg-yamaha-blue flex items-center justify-center text-white">
+                                <i class="fas fa-globe text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">全球視野</h4>
+                                <p class="text-gray-600">立足日本，放眼世界，為全球音樂愛好者提供優質產品</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 3D鋼琴模型展示 -->
+                    <div id="piano-model-container" class="rounded-lg overflow-hidden shadow-lg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 學習資源中心 -->
+    <section id="resources" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold mb-4">學習資源中心</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">無論您是初學者還是專業音樂家，Yamaha 都能為您提供豐富的學習資源</p>
+            </div>
+            
+            <!-- 資源分類標籤 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
+                <button class="resource-filter-btn active px-6 py-2 rounded-full border-2 border-yamaha-blue text-yamaha-blue font-medium hover:bg-yamaha-blue hover:text-white transition-all" data-filter="all">全部</button>
+                <button class="resource-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="beginner">初學者指南</button>
+                <button class="resource-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="technique">技巧教學</button>
+                <button class="resource-filter-btn px-6 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium hover:border-yamaha-blue hover:text-yamaha-blue transition-all" data-filter="theory">音樂理論</button>
+            </div>
+            
+            <!-- 資源卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 初學者指南 -->
+                <div class="resource-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="beginner">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_5cd5352ef2b1ef8ff253c77c20632df9_sx_63265_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=87l4m4XVxfola36q1MldMIJHp8g%3D" alt="鋼琴初學者指南" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-yamaha-gold text-black px-3 py-1 rounded-full text-sm font-medium">初學者指南</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">鋼琴初學者完全指南</h3>
+                        <p class="text-gray-600 mb-4">從零開始學習鋼琴，包括基本姿勢、手指練習和簡單曲目，讓您輕鬆入門鋼琴世界。</p>
+                        <button class="text-yamaha-blue font-medium flex items-center">
+                            觀看教程 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="beginner">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/image/5c522b492e71bb92331a9072b6fd6a22~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=ULSC4dpoVDRFV0MiD0t6IVZV8k8%3D" alt="吉他入門教程" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-yamaha-gold text-black px-3 py-1 rounded-full text-sm font-medium">初學者指南</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">吉他入門必學和弦</h3>
+                        <p class="text-gray-600 mb-4">學習吉他常用和弦和基本彈奏技巧，快速彈唱您喜愛的歌曲，成為朋友圈中的音樂才子。</p>
+                        <button class="text-yamaha-blue font-medium flex items-center">
+                            觀看教程 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 技巧教學 -->
+                <div class="resource-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="technique">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/beca9e9570a3c726615fb63d5adbd037~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=dZ60ulxEp6%2FeJQmFT4cIP%2Fj2k6E%3D" alt="薩克斯風演奏技巧" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-yamaha-blue text-white px-3 py-1 rounded-full text-sm font-medium">技巧教學</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">薩克斯風高級演奏技巧</h3>
+                        <p class="text-gray-600 mb-4">學習薩克斯風的高級技巧，包括顫音、滑音和雙音演奏，提升您的演奏水平。</p>
+                        <button class="text-yamaha-blue font-medium flex items-center">
+                            觀看教程 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 音樂理論 -->
+                <div class="resource-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="theory">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/pgc-image/4135fd31d98d4c40b99638fdae2d0c1f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=p%2Ffu3KerzzhnqJC5QtrAFm0Oc9Q%3D" alt="和聲理論與應用" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-yamaha-blue text-white px-3 py-1 rounded-full text-sm font-medium">音樂理論</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">和聲理論與應用</h3>
+                        <p class="text-gray-600 mb-4">深入學習音樂和聲理論，掌握和弦進行和聲部編寫技巧，提升您的音樂創作能力。</p>
+                        <button class="text-yamaha-blue font-medium flex items-center">
+                            觀看教程 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="theory">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/2962eb6b22ec458af9a01ce4c029655f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=peVpgMwu8Vxfa6vcnRV%2B1fRFxwg%3D" alt="樂理入門" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-yamaha-blue text-white px-3 py-1 rounded-full text-sm font-medium">音樂理論</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">樂理入門：音符與節奏</h3>
+                        <p class="text-gray-600 mb-4">學習基本樂理知識，包括音符、節拍和節奏，為您的音樂學習打下堅實基礎。</p>
+                        <button class="text-yamaha-blue font-medium flex items-center">
+                            觀看教程 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card bg-white rounded-lg overflow-hidden shadow-lg fade-in" data-category="technique">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/5f31b3d9892b90509eb32be2078a1ae0~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=OtCzrbSfAZwj1YIPf4pwppUFLGU%3D" alt="爵士樂即興演奏" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <span class="bg-yamaha-blue text-white px-3 py-1 rounded-full text-sm font-medium">技巧教學</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">爵士樂即興演奏技巧</h3>
+                        <p class="text-gray-600 mb-4">學習爵士樂即興演奏的基本原則和常用技巧，讓您在演奏中展現個人風格。</p>
+                        <button class="text-yamaha-blue font-medium flex items-center">
+                            觀看教程 <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 查看更多按鈕 -->
+            <div class="text-center mt-12 fade-in">
+                <button class="btn-yamaha-blue px-8 py-3 rounded-md font-medium text-lg">探索更多學習資源</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI樂器推薦系統 -->
+    <section id="ai-recommendation" class="py-20 ai-recommendation text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold mb-4">AI 樂器推薦系統</h2>
+                <p class="text-xl max-w-3xl mx-auto">告訴我們您的音樂喜好和需求，AI 將為您推薦最適合的 Yamaha 樂器</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- 左側：問卷表單 -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-lg shadow-lg fade-in">
+                    <h3 class="text-2xl font-bold mb-6">請告訴我們關於您的音樂喜好</h3>
+                    
+                    <form id="ai-recommendation-form" class="space-y-6">
+                        <!-- 學習階段 -->
+                        <div>
+                            <label class="block text-lg font-medium mb-3">您的音樂學習階段是？</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="level" value="beginner" class="mr-3" checked>
+                                    <span>初學者</span>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="level" value="intermediate" class="mr-3">
+                                    <span>中級學習者</span>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="level" value="advanced" class="mr-3">
+                                    <span>高級/專業</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 音樂喜好 -->
+                        <div>
+                            <label class="block text-lg font-medium mb-3">您喜歡的音樂風格是？（可多選）</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="checkbox" name="genre" value="classical" class="mr-3">
+                                    <span>古典音樂</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="checkbox" name="genre" value="pop" class="mr-3">
+                                    <span>流行音樂</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="checkbox" name="genre" value="jazz" class="mr-3">
+                                    <span>爵士樂</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="checkbox" name="genre" value="rock" class="mr-3">
+                                    <span>搖滾音樂</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="checkbox" name="genre" value="electronic" class="mr-3">
+                                    <span>電子音樂</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="checkbox" name="genre" value="folk" class="mr-3">
+                                    <span>民謠音樂</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 預算範圍 -->
+                        <div>
+                            <label class="block text-lg font-medium mb-3">您的預算範圍是？</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="budget" value="low" class="mr-3" checked>
+                                    <span>入門級 (¥1,000-5,000)</span>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="budget" value="medium" class="mr-3">
+                                    <span>中級 (¥5,000-20,000)</span>
+                                </label>
+                                <label class="flex items-center p-4 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="budget" value="high" class="mr-3">
+                                    <span>高級 (¥20,000以上)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 演奏場景 -->
+                        <div>
+                            <label class="block text-lg font-medium mb-3">您主要的演奏場景是？</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="scene" value="home" class="mr-3" checked>
+                                    <span>家庭練習</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="scene" value="stage" class="mr-3">
+                                    <span>舞台演出</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="scene" value="studio" class="mr-3">
+                                    <span>錄音室錄音</span>
+                                </label>
+                                <label class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-white hover:bg-opacity-10 transition-all">
+                                    <input type="radio" name="scene" value="ensemble" class="mr-3">
+                                    <span>樂隊合奏</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- 提交按鈕 -->
+                        <div class="text-center">
+                            <button type="submit" class="btn-yamaha-gold px-8 py-3 rounded-md font-medium text-lg">獲取AI推薦</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- 右側：推薦結果 -->
+                <div id="recommendation-result" class="hidden fade-in">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">您的專屬樂器推薦</h3>
+                        
+                        <div class="mb-8">
+                            <p class="text-lg mb-4">根據您的音樂喜好和需求，我們推薦以下 Yamaha 樂器：</p>
+                        </div>
+                        
+                        <!-- 推薦產品卡片 -->
+                        <div class="space-y-6">
+                            <!-- 主推薦 -->
+                            <div class="bg-white bg-opacity-5 p-6 rounded-lg border border-yamaha-gold">
+                                <div class="flex items-start">
+                                    <div class="w-1/3 mr-6">
+                                        <img id="main-recommendation-image" src="https://p26-doubao-search-sign.byteimg.com/ecom-shop-material/jpeg_m_5cd5352ef2b1ef8ff253c77c20632df9_sx_63265_www800-800~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=87l4m4XVxfola36q1MldMIJHp8g%3D" alt="主推薦樂器" class="w-full h-40 object-cover rounded-lg">
+                                    </div>
+                                    <div class="w-2/3">
+                                        <div class="flex items-center mb-2">
+                                            <span class="bg-yamaha-gold text-black px-3 py-1 rounded-full text-sm font-medium mr-2">主推薦</span>
+                                            <h4 id="main-recommendation-name" class="text-xl font-bold">Yamaha P-45 數碼鋼琴</h4>
+                                        </div>
+                                        <p id="main-recommendation-description" class="text-gray-200 mb-4">88鍵重錘數碼鋼琴，再現真實鋼琴的觸感和音色，適合初學者練習和居家使用。</p>
+                                        <div class="flex justify-between items-center">
+                                            <span id="main-recommendation-price" class="text-xl font-bold yamaha-gold">¥4,500</span>
+                                            <button class="btn-yamaha-gold px-4 py-2 rounded-md">了解更多</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 次推薦1 -->
+                            <div class="bg-white bg-opacity-5 p-6 rounded-lg">
+                                <div class="flex items-start">
+                                    <div class="w-1/3 mr-6">
+                                        <img id="secondary-recommendation-image-1" src="https://p11-doubao-search-sign.byteimg.com/pgc-image/4135fd31d98d4c40b99638fdae2d0c1f~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=p%2Ffu3KerzzhnqJC5QtrAFm0Oc9Q%3D" alt="次推薦樂器1" class="w-full h-40 object-cover rounded-lg">
+                                    </div>
+                                    <div class="w-2/3">
+                                        <h4 id="secondary-recommendation-name-1" class="text-xl font-bold mb-2">Yamaha PSR-E373 電子琴</h4>
+                                        <p id="secondary-recommendation-description-1" class="text-gray-200 mb-4">61鍵電子琴，內置400種音色和150種節奏，適合初學者學習和演奏。</p>
+                                        <div class="flex justify-between items-center">
+                                            <span id="secondary-recommendation-price-1" class="text-xl font-bold">¥2,200</span>
+                                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 次推薦2 -->
+                            <div class="bg-white bg-opacity-5 p-6 rounded-lg">
+                                <div class="flex items-start">
+                                    <div class="w-1/3 mr-6">
+                                        <img id="secondary-recommendation-image-2" src="https://p3-doubao-search-sign.byteimg.com/labis/image/5c522b492e71bb92331a9072b6fd6a22~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791289236&x-signature=ULSC4dpoVDRFV0MiD0t6IVZV8k8%3D" alt="次推薦樂器2" class="w-full h-40 object-cover rounded-lg">
+                                    </div>
+                                    <div class="w-2/3">
+                                        <h4 id="secondary-recommendation-name-2" class="text-xl font-bold mb-2">Yamaha FG800 民謠吉他</h4>
+                                        <p id="secondary-recommendation-description-2" class="text-gray-200 mb-4">41寸民謠吉他，採用雲杉面板和那都木背侧板，音色明亮清晰，適合初學者。</p>
+                                        <div class="flex justify-between items-center">
+                                            <span id="secondary-recommendation-price-2" class="text-xl font-bold">¥2,800</span>
+                                            <button class="btn-yamaha-blue px-4 py-2 rounded-md">了解更多</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI推薦理由 -->
+                        <div class="mt-8 p-6 bg-white bg-opacity-5 rounded-lg">
+                            <h4 class="text-xl font-bold mb-4">AI推薦理由</h4>
+                            <p id="ai-reasoning" class="text-gray-200">
+                                基於您的初學者水平、對流行和古典音樂的興趣，以及家庭練習的需求，我們推薦Yamaha P-45數碼鋼琴。它提供了接近真實鋼琴的演奏體验，價格合理，且具有內置揚聲器和耳機接口，非常適合家庭練習使用。PSR-E373電子琴和FG800民謠吉他則是基於您的音樂喜好提供的替代選擇，讓您可以探索不同的音樂表現形式。
+                            </p>
+                        </div>
+                        
+                        <!-- 重新推薦按鈕 -->
+                        <div class="text-center mt-8">
+                            <button id="restart-recommendation" class="btn-yamaha-blue px-8 py-3 rounded-md font-medium text-lg">重新獲取推薦</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 初始狀態：AI介紹 -->
+                <div id="ai-intro" class="fade-in">
+                    <div class="bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold mb-6">AI 智能推薦系統</h3>
+                        
+                        <p class="text-lg mb-6">
+                            我們的AI推薦系統基於先進的機器學習算法，分析數千名音樂學習者的數據，為您提供最貼合個人需求的樂器推薦。
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-yamaha-gold flex items-center justify-center text-black mr-4 flex-shrink-0">
+                                    <i class="fas fa-brain text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">智能分析</h4>
+                                    <p class="text-gray-200">
+                                        AI系統會分析您的學習階段、音樂喜好、預算和演奏場景，為您推薦最適合的樂器。
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-yamaha-gold flex items-center justify-center text-black mr-4 flex-shrink-0">
+                                    <i class="fas fa-users text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">大數據支持</h4>
+                                    <p class="text-gray-200">
+                                        基於數千名音樂學習者的真實使用反饋，不斷優化推薦算法，提高推薦準確度。
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 rounded-full bg-yamaha-gold flex items-center justify-center text-black mr-4 flex-shrink-0">
+                                    <i class="fas fa-music text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-2">音樂體驗優化</h4>
+                                    <p class="text-gray-200">
+                                        我們不僅考慮樂器的技術參數，還關注它能否為您帶來最佳的音樂學習體驗。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 text-center">
+                            <p class="text-lg mb-4">
+                                立即填寫左側問卷，獲取您的專屬樂器推薦！
+                            </p>
+                            <button id="start-recommendation" class="btn-yamaha-gold px-8 py-3 rounded-md font-medium text-lg">
+                                開始體驗
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="bg-yamaha-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 關於Yamaha -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">關於 Yamaha</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">公司簡介</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">品牌歷史</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">企業社會責任</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">新聞中心</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">加入我們</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 產品系列 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">產品系列</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">鋼琴</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">電子鍵盤</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">吉他與貝斯</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">管樂器</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">打擊樂器</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">專業音響設備</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 學習與支持 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">學習與支持</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">學習資源</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">教學視頻</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">樂器維護</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">技術支持</a></li>
+                        <li><a href="#" class="hover:text-yamaha-gold transition-colors">下載中心</a></li>
+                    </ul>
+                </div>
+                
+                <!-- 聯繫我們 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">聯繫我們</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt w-5 mr-2"></i>
+                            <span>台灣台北市中山區南京東路三段261號</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone w-5 mr-2"></i>
+                            <span>02-2500-7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope w-5 mr-2"></i>
+                            <span>info@yamaha.com.tw</span>
+                        </li>
+                    </ul>
+                    
+                    <!-- 社交媒體 -->
+                    <div class="mt-6">
+                        <h4 class="font-bold mb-3">關注我們</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-yamaha-gold transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-yamaha-gold transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-yamaha-gold transition-colors">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center hover:bg-yamaha-gold transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 版權信息 -->
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p>&copy; 2023 Yamaha Corporation. 保留所有權利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 導航欄效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2');
+            }
+        });
+        
+        // 行動裝置導航菜單
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+        
+        // 首屏輪播
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+        
+        // 每5秒切換一次輪播圖
+        setInterval(nextSlide, 5000);
+        
+        // 產品分類過濾
+        document.querySelectorAll('.product-filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 更新按鈕狀態
+                document.querySelectorAll('.product-filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'border-yamaha-blue', 'text-yamaha-blue');
+                    btn.classList.add('border-gray-300', 'text-gray-700');
+                });
+                this.classList.add('active', 'border-yamaha-blue', 'text-yamaha-blue');
+                this.classList.remove('border-gray-300', 'text-gray-700');
+                
+                // 過濾產品
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 學習資源分類過濾
+        document.querySelectorAll('.resource-filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 更新按鈕狀態
+                document.querySelectorAll('.resource-filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'border-yamaha-blue', 'text-yamaha-blue');
+                    btn.classList.add('border-gray-300', 'text-gray-700');
+                });
+                this.classList.add('active', 'border-yamaha-blue', 'text-yamaha-blue');
+                this.classList.remove('border-gray-300', 'text-gray-700');
+                
+                // 過濾資源
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.resource-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 滾動動畫
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight * 0.85) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.addEventListener('load', handleScrollAnimation);
+        
+        // AI推薦系統
+        document.getElementById('start-recommendation').addEventListener('click', function() {
+            document.getElementById('ai-intro').classList.add('hidden');
+            document.getElementById('ai-recommendation-form').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        document.getElementById('ai-recommendation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 模擬AI處理時間
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            submitButton.textContent = 'AI正在分析...';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('ai-intro').classList.add('hidden');
+                document.getElementById('recommendation-result').classList.remove('hidden');
+                document.getElementById('recommendation-result').scrollIntoView({ behavior: 'smooth' });
+                
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }, 2000);
+        });
+        
+        document.getElementById('restart-recommendation').addEventListener('click', function() {
+            document.getElementById('recommendation-result').classList.add('hidden');
+            document.getElementById('ai-intro').classList.remove('hidden');
+            document.getElementById('ai-recommendation-form').reset();
+        });
+        
+        // 3D鋼琴模型
+        function initPianoModel() {
+            // 創建場景
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf5f5f5);
+            
+            // 創建相機
+            const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // 創建渲染器
+            const container = document.getElementById('piano-model-container');
+            const renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // 添加燈光
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(1, 1, 1);
+            scene.add(directionalLight);
+            
+            // 創建鋼琴模型（簡化版）
+            const pianoGroup = new THREE.Group();
+            
+            // 鋼琴主體
+            const pianoBody = new THREE.BoxGeometry(3, 1, 2);
+            const pianoMaterial = new THREE.MeshPhongMaterial({ color: 0x000000 });
+            const piano = new THREE.Mesh(pianoBody, pianoMaterial);
+            pianoGroup.add(piano);
+            
+            // 鋼琴鍵
+            const keyWidth = 0.05;
+            const keyLength = 1.8;
+            const whiteKeyHeight = 0.05;
+            const blackKeyHeight = 0.08;
+            
+            // 白鍵
+            for (let i = 0; i < 12; i++) {
+                const keyGeometry = new THREE.BoxGeometry(keyWidth, whiteKeyHeight, keyLength);
+                const keyMaterial = new THREE.MeshPhongMaterial({ color: 0xffffff });
+                const key = new THREE.Mesh(keyGeometry, keyMaterial);
+                key.position.x = -1.5 + i * keyWidth * 2;
+                key.position.y = 0.525;
+                key.position.z = 0;
+                pianoGroup.add(key);
+            }
+            
+            // 黑鍵
+            const blackKeyPositions = [0, 1, 3, 4, 5, 8, 9, 11];
+            for (const pos of blackKeyPositions) {
+                const keyGeometry = new THREE.BoxGeometry(keyWidth * 0.6, blackKeyHeight, keyLength * 0.7);
+                const keyMaterial = new THREE.MeshPhongMaterial({ color: 0x333333 });
+                const key = new THREE.Mesh(keyGeometry, keyMaterial);
+                key.position.x = -1.5 + pos * keyWidth * 2 + keyWidth;
+                key.position.y = 0.55;
+                key.position.z = 0.2;
+                pianoGroup.add(key);
+            }
+            
+            scene.add(pianoGroup);
+            
+            // 旋轉鋼琴
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                pianoGroup.rotation.y += 0.005;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 響應窗口大小變化
+            window.addEventListener('resize', function() {
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+            });
+        }
+        
+        // 頁面加載完成後初始化3D模型
+        window.addEventListener('load', initPianoModel);
+    </script>
+</body>
+</html>
